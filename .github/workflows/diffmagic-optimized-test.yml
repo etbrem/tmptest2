@@ -1,0 +1,30 @@
+# Temporary controlled test of the newly merged reusable workflows.
+# This workflow is separate from diffmagic.yml and does not change its pins.
+name: Diffmagic optimized workflow test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-cache:
+    name: Prepare optimized runtime caches
+    permissions:
+      contents: read
+    uses: etbrem/diffmagic-gitflow/.github/workflows/install-diffmagic.yml@c3e6279ce89ffc9d315fb2c67ee21548d205d5d4
+    with:
+      cache_only: true
+
+  compare-kafka:
+    name: Compare the known-good Kafka revisions
+    needs: prepare-cache
+    permissions:
+      contents: read
+    uses: etbrem/diffmagic-gitflow/.github/workflows/run-diffmagic.yml@c3e6279ce89ffc9d315fb2c67ee21548d205d5d4
+    with:
+      source_repository: ${{ github.repository }}
+      before: 7be7a65a7fe7237cefe74423d3be5945178e7709
+      after: e988d0e949252bd5ceae962227edbf28c6f985e0
+      artifact_prefix: opt-test
