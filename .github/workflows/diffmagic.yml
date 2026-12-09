@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Prepare the repository cache, or prepare it and compare commits
+        description: Prepare the repository cache, or compare commits using the existing cache
         required: true
         type: choice
         options:
