@@ -13,7 +13,7 @@ jobs:
     name: Prepare optimized runtime caches
     permissions:
       contents: read
-    uses: etbrem/diffmagic-gitflow/.github/workflows/install-diffmagic.yml@c3e6279ce89ffc9d315fb2c67ee21548d205d5d4
+    uses: etbrem/diffmagic-gitflow/.github/workflows/install-diffmagic.yml@2536a8e74abe4208dd8b3d18c290e6eab12a452d
     with:
       cache_only: true
 
@@ -22,7 +22,7 @@ jobs:
     needs: prepare-cache
     permissions:
       contents: read
-    uses: etbrem/diffmagic-gitflow/.github/workflows/run-diffmagic.yml@c3e6279ce89ffc9d315fb2c67ee21548d205d5d4
+    uses: etbrem/diffmagic-gitflow/.github/workflows/run-diffmagic.yml@2536a8e74abe4208dd8b3d18c290e6eab12a452d
     with:
       source_repository: ${{ github.repository }}
       before: 7be7a65a7fe7237cefe74423d3be5945178e7709
